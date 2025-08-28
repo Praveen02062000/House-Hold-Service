@@ -1,0 +1,723 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+body {
+    margin: 0px;
+}
+
+:root {
+    --maintheme: #013f39;
+    --mainfont: "Lato", sans-serif;
+    --lighttheme: white;
+}
+
+#main-dash {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    display: flex;
+    flex-direction: row;
+    font-family: var(--mainfont);
+}
+
+.main-dash-light {
+    background-color: rgb(255, 255, 255);
+}
+
+.main-dash-dark {
+    background-color: #001715;
+}
+
+.nav-bar {
+    width: 18rem;
+    height: 100%;
+    background-color: var(--maintheme);
+    color: white;
+    font-weight: 600;
+    position: relative;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 30px;
+}
+
+.nav-items {
+    width: 90%;
+    margin-top: 5rem;
+    margin-left: 1rem;
+}
+
+.nav-items div {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    height: 50px;
+    margin-top: 1.5rem;
+    border-radius: 10px;
+    padding: 5px;
+    cursor: default;
+    padding-left: 10px;
+    width: 90%;
+}
+
+.nav-items div p {
+    position: relative;
+    top: 10px;
+    margin-left: 20px;
+    font-size: 13px;
+}
+
+.nav-items div:hover {
+    background-color: rgb(0, 80, 71);
+}
+
+.logout-btn-con {
+    position: absolute;
+    bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.logout-btn-con a {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+#dash-con {
+    width: 85%;
+}
+
+.dash-con-light {
+    color: var(--maintheme);
+}
+
+.dash-con-dark {
+    color: var(--lighttheme);
+}
+
+
+.dash-head {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+}
+
+.logo-con {
+    display: flex;
+    align-items: center;
+}
+
+.logo-con img {
+    width: 100px;
+}
+
+.company-logo h2 {
+    font-size: 24px;
+    font-weight: 700;
+    /* color: var(--maintheme); */
+}
+
+
+.date-night-con {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 30%;
+    margin-right: 2rem;
+}
+
+.date-con h5 {
+    font-size: 17px;
+    font-weight: 600;
+    /* color: var(--maintheme); */
+}
+
+.darkmode-icon,
+.light-icon {
+    cursor: pointer;
+}
+
+/* .dark-mode {
+    color: rgb(0, 0, 0);
+}
+
+.light-mode {
+    color: rgb(255, 255, 255);
+} */
+
+.material-symbols-outlined {
+    font-variation-settings:
+        'FILL' 1,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+}
+
+.nav-items a {
+    color: white;
+    text-decoration: none;
+}
+
+#sel-menu {
+    background-color: rgb(0, 107, 94);
+}
+
+#add-service-head {
+    width: 90%;
+    margin: 10px auto;
+    text-align: center;
+}
+
+#add-service-head h1 {
+    font-weight: 600;
+    font-size: 25px;
+}
+
+.service-form div {
+    margin-top: 20px;
+}
+
+.main-ser {
+    margin-top: 5rem;
+}
+
+.ser-lab {
+    margin: 5px 5px;
+}
+
+.add-ser {
+    background-color: rgb(0, 107, 94);
+    border: 2px solid rgb(0, 107, 94);
+    outline: none;
+    margin: 4px;
+}
+
+.add-ser:hover {
+    outline: none;
+    background-color: transparent;
+    color: rgb(0, 107, 94);
+    border: 2px solid rgb(0, 107, 94);
+}
+
+.service-btn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.dash-body {
+    /* background-color: aqua; */
+    padding: 20px 0px;
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+    height: 50rem;
+}
+
+.dash-body::-webkit-scrollbar {
+    visibility: hidden;
+}
+
+.list-category-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+
+}
+
+.add-cat-con,
+.add-serv-con {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid lightgrey;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+
+}
+
+
+
+.add-cat-con:hover,
+.show-category .cat-con:hover,
+.add-serv-con:hover {
+    background-color: var(--maintheme);
+    border-style: none;
+    color: white;
+}
+
+.show-category {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.show-category .cat-con {
+    width: 250px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid lightgray;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 4px;
+    padding: 5px;
+}
+
+.cat-con div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.cat-con a {
+    color: #00c8b4;
+    text-decoration: none;
+}
+
+.list-category-title h3 {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.add-cat-main-con {
+    width: 70%;
+    margin-top: 2rem;
+}
+
+.a .add-cat-main-con form {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    flex-direction: row;
+    justify-content: start;
+}
+
+
+.view-service {
+    margin-top: 2rem;
+
+}
+
+.service-item-con {
+    background-color: #e4e4e415;
+    padding: 15px;
+    margin: 10px 0px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.service-item-con h5 {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.ser-item-head-con {
+    width: 100%;
+    height: 2rem;
+}
+
+.ser-item-img img {
+    width: 40px;
+}
+
+.service-item {
+    width: 10rem;
+    height: 13rem;
+    margin: 5px;
+    display: flex;
+    padding: 10px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(217, 217, 217, 0.193);
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(251, 255, 251, 0.149);
+}
+
+.show-servies {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    height: 35rem;
+    overflow-y: scroll;
+
+}
+
+.list-category-title a {
+    text-decoration: none;
+}
+
+.ser-item-detail {
+    text-align: center;
+    margin: 5px;
+}
+
+.ser-item-detail h6 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ser-item-detail p {
+    font-size: 10px;
+}
+
+
+
+.verify-con {
+    margin-top: 4rem;
+}
+
+.verify-head {
+    padding-left: 20px;
+}
+
+.verify-head h2 {
+    font-size: 23px;
+    font-weight: 600;
+
+}
+
+.ver-item-con {
+    padding: 15px;
+    background-color: rgba(235, 235, 235, 0.234);
+    margin: 5px;
+    border-radius: 10px;
+}
+
+.main-details {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.ver-details {
+    display: flex;
+    align-items: start;
+    padding-left: 20px;
+    flex-direction: column;
+}
+
+.details-main-con {
+    display: flex;
+    align-items: center;
+}
+
+.ver-details div {
+    display: flex;
+    align-items: center;
+}
+
+.ver-details h5 {
+    font-size: 16px;
+}
+
+.ver-logo {
+    width: 100px;
+    height: 100px;
+    background-color: rgb(204, 204, 204);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ver-logo h1 {
+    font-size: 50px;
+    font-weight: 600;
+}
+
+
+
+
+.remain-detail-con {
+    width: 100%;
+    /* background-color: #7d7d7d; */
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+
+.ser-pro-det {
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    width: 100%;
+}
+
+.ser-det {
+    display: flex;
+    width: 100%;
+}
+
+.ser-det div {
+    width: 40%;
+    height: 55px;
+    padding-left: 30px;
+}
+
+.Verfiy-bd-con {
+    overflow-y: scroll;
+    height: 80vh;
+    overflow-x: hidden;
+}
+
+
+
+/* clients and professional view list */
+
+.view-sp-client {
+    width: 100%;
+    height: 95vh;
+    /* background-color: #00c8b4; */
+    margin: 1rem auto;
+    padding: 10px;
+}
+
+.vspc-con-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.vspn-navigation {
+    margin-right: 20px;
+}
+
+.vspn-navigation span {
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.vspn-navigation span:hover {
+    border-bottom: 1px solid gray;
+}
+
+.vspn-main {
+    width: 100%;
+    margin: 1.5rem auto;
+    padding: 10px;
+    height: 80vh;
+    /* background-color: #00c8b4; */
+}
+
+.top-view {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.c-con {
+    border: 1px solid rgb(239, 239, 239);
+    cursor: pointer;
+}
+
+.c-con:hover {
+    background-color: rgb(219, 255, 243);
+}
+
+.search-client-con {
+    width: 100%;
+
+}
+
+.search-client-con form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.search-client-con .search-con {
+    width: 80%;
+}
+
+.search-client-con button {
+    display: flex;
+    align-items: center;
+    height: 55px;
+    margin-bottom: 17px;
+    width: 120px;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.search-client-con span {
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.client-err {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+@media only screen and (min-width:200px) and (max-width:700px) {
+    .nav-bar {
+        width: 12rem;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* admin...client view */
+.logo-client img {
+    width: 80px;
+}
+
+.cvm {
+    width: 100%;
+    padding-bottom: 20px;
+    margin-bottom: 1rem;
+}
+
+.head-client {
+    width: 100%;
+    height: 4rem;
+    /* background-color: #c1fff9; */
+    display: flex;
+    align-items: center;
+    position: absolute;
+    box-shadow: 10px 0px 10px rgb(201, 201, 201);
+}
+
+.adminclientpersonal {
+    margin-top: 4rem;
+
+}
+
+.personal-cv {
+    width: 100%;
+    background-color: rgb(248, 248, 248);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding: 20px;
+    box-shadow: 10px 0px 10px rgb(201, 201, 201);
+}
+
+.acc-cv {
+    width: 5rem;
+    height: 5rem;
+    background-color: #013f39;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acc-cv-det {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 10px;
+    text-align: center;
+}
+
+.add-con {
+    margin: 10px auto;
+    width: 95%;
+
+}
+
+.add-head {
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgb(239, 239, 239);
+}
+
+.add-per {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.add-per h6 {
+    font-size: 15px;
+}
+
+.addres-show-con {
+    height: 20rem;
+    background-color: #f6f6f6;
+    overflow-y: scroll;
+    padding: 5px 10px;
+}
+
+.order-body p {
+    font-size: 13px;
+}
+
+.order-body span {
+    font-size: 13px;
+}
+
+.cvm-con {
+    margin-bottom: 10rem;
+}
+
+.orders {
+    margin-bottom: 1rem;
+}
+
+
+
+
+
+.ser-con {
+    margin-top: 4rem;
+    width: 100%;
+    background-color: rgb(233, 233, 233);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.ser-pro {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+
+}
+
+.ser-main {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+}
+
+.det-se-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5rem;
+}

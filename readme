@@ -1,0 +1,28 @@
+# @app.route('/create')
+# def create():
+#     password = b"cool001";
+#     genpass = GenratePassword(password=password)
+#     print(genpass)
+#     a1 = AdminTable(username="Admin",password=genpass)
+#     DB.add(a1)
+#     DB.commit()
+#     return "success"
+
+
+
+
+npm install
+
+python -m venv venv
+pip install -r filename
+
+sudo service redis-server start
+redis-cli
+ping -> pong
+
+celery -A Controllers.main.celery_app  worker -l INFO -P solo
+
+
+
+
+

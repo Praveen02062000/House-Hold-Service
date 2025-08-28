@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-dash</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="{{url_for('static',filename='/styles/dash.css')}}">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+
+<body>
+    <div class="main-dash-light" id="main-dash">
+        <div class=" nav-bar">
+            <div class="nav-items">
+                <div class="add-service" id="sel-menu">
+                    <span class="material-symbols-outlined">
+                        home
+                    </span>
+                    <p>DASHBOARD</p>
+                </div>
+                <a href="/admin/addservice">
+                    <div class="add-service">
+                        <span class="material-symbols-outlined">
+                            add
+                        </span>
+                        <p>ADD SERVICE</p>
+                    </div>
+                </a>
+                <a href="/client/sp/view">
+                    <div class="add-service">
+                        <span class="material-symbols-outlined">
+                            list_alt
+                        </span>
+                        <p>VIEW SP / CLIENT</p>
+                    </div>
+                </a>
+
+                <a href="/admin/verifysp">
+                    <div class="add-service">
+                        <span class="material-symbols-outlined">
+                            how_to_reg
+                        </span>
+                        <p>VERIFY SP</p>
+                    </div>
+                </a>
+            </div>
+            <div class="logout-btn-con">
+                <a href="/admin/logout" class="btn btn-light"><span class="material-symbols-outlined">
+                        logout
+                    </span>LOGOUT
+                </a>
+            </div>
+        </div>
+        <div class="dash-con-light" id="dash-con">
+            <div class="dash-head">
+                <div class="logo-con">
+                    <img src="{{url_for('static',filename='/Assets/mainlogo2.png')}}" />
+                    <div class="company-logo">
+                        <h2>House Hold Service</h2>
+                    </div>
+                </div>
+                <div class="date-night-con">
+                    <div class="date-con">
+                        <h5>Date : {{date}}</h5>
+                    </div>
+                    <div class="darkmode">
+                        <!-- <div class="darkmode-icon">
+                            <span class="material-symbols-outlined dark-mode" title="Dark mode">
+                                dark_mode
+                            </span>
+                        </div>
+                        <div class="light-icon">
+                            <span class="material-symbols-outlined light-mode" title="Light Mode">
+                                dark_mode
+                            </span>
+                        </div> -->
+                        <div class="darkmode-icon">
+                            <span class="material-symbols-outlined dark-mode" title="Dark mode">
+                                dark_mode
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="dash-body container">
+                <div class="container list-category">
+                    <div class="list-category-title">
+                        <h3>Service Categories</h3>
+                        <div class="add-cat-con" title="add category">
+                            <span class="material-symbols-outlined">
+                                add
+                            </span>
+                        </div>
+                    </div>
+                    <div class="show-category">
+                        {% for i in listCategory %}
+                        <div class="cat-con" title="{{i}}">
+                            <span>{{i.category_name}}</span>
+                            <a href="/admin/cat/delete/{{i.id}}" title="Delete {{i.category_name}}">
+                                <div class="delete-cat">
+                                    <span class="material-symbols-outlined">
+                                        delete
+                                    </span>
+                                </div>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="add-cat-main-con">
+                        <form action="/admin/addcategory" method="post" enctype="multipart/form-data">
+                            <div class="form-floating mb-3">
+                                <input type="text" name="cat_name" class="form-control" id="floatingInput"
+                                    placeholder="Category Name">
+                                <label for="floatingInput">Category Name</label>
+                            </div>
+                            <div class="mb-3">
+                                <label for="formFile" class="form-label">Category Image</label>
+                                <input class="form-control" type="file" name="cat-image" id="formFile">
+                            </div>
+                            <div class="md-3">
+                                <button class="btn btn-outline-success" type="submit">Add Category</button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+                <div class="container view-service">
+                    <div class="list-category-title">
+                        <h3>List of Services</h3>
+                        <a href="/admin/addservice" id="icon-a">
+                            <div class="add-serv-con">
+                                <span class="material-symbols-outlined">
+                                    add
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="show-servies">
+                        {% for servicedata in finaldata.keys() %}
+                        {% if finaldata.get(servicedata) | length > 0 %}
+                        <div class="service-item-con container">
+                            <div class="ser-item-head-con">
+                                <h5>{{servicedata}}</h5>
+                            </div>
+                            {% for item in finaldata.get(servicedata) %}
+                            <div class="service-item">
+                                <div class="ser-item-img">
+                                    <img src="{{url_for('static',filename=item.get('img'))}}" />
+                                </div>
+                                <div class="ser-item-detail">
+                                    <h6>{{item.get("name")}}</h6>
+                                    <p>Create date : {{item.get("date")}}</p>
+                                </div>
+                                <div class="ser-action-btn">
+                                    <a class="btn btn-danger" href="/admin/delete/item/{{item.get('id')}}">Delete</a>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{{url_for('static',filename='js/mode.js')}}"></script>
+</body>
+
+</html>
